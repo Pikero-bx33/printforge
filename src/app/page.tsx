@@ -27,7 +27,7 @@ export default function Home() {
           </h1>
           <p className="my-8 text-base text-print-dark md:my-10 md:text-lg lg:my-12">Join our community of creators and explore a vast library of user-submitted models.</p>
           <Link
-            href="/models"
+            href="/3d-models"
             className="
                 inline-block
                 rounded-2xl
