@@ -1,14 +1,14 @@
-import sqlite3 from 'sqlite3'
-import { open } from 'sqlite'
-import path from 'node:path'
+import { createClient } from "@libsql/client";
 
-export async function getDBConnection() {
-
-  const dbPath = path.join(process.cwd(), 'printforge.db')
-
-  return open({
-    filename: dbPath,
-    driver: sqlite3.Database
-  })
-
+if (!process.env.TURSO_DATABASE_URL) {
+  throw new Error("TURSO_DATABASE_URL is not defined");
 }
+
+if (!process.env.TURSO_AUTH_TOKEN) {
+  throw new Error("TURSO_AUTH_TOKEN is not defined");
+}
+
+export const db = createClient({
+  url: process.env.TURSO_DATABASE_URL,
+  authToken: process.env.TURSO_AUTH_TOKEN,
+});

@@ -1,31 +1,25 @@
 import { Category } from "@/app/types/category"
-import { getDBConnection } from '@/app/lib/db'
+import { db } from "@/app/lib/db";
 
 
 export async function getCategories(): Promise<Category[]> {
-  const db = await getDBConnection()
+  const result = await db.execute(
+    "SELECT * FROM categories"
+  );
 
-  try {
-    return await db.all("SELECT * FROM categories")
-  } finally {
-    await db.close()
-  }
+  return result.rows as unknown as Category[];
 }
 
 
-export async function getCategoryBySlug(slug: string): Promise<Category | undefined> {
-  const db = await getDBConnection()
+export async function getCategoryBySlug(
+  slug: string
+): Promise<Category | undefined> {
+  const result = await db.execute({
+    sql: "SELECT * FROM categories WHERE slug = ?",
+    args: [slug],
+  });
 
-  try {
-    // Retourne la catégorie si elle existe,
-    // sinon undefined
-    return await db.get<Category>(
-      "SELECT * FROM categories WHERE slug = ?",
-      [slug]
-    )
-  } finally {
-    await db.close()
-  }
+  return result.rows[0] as unknown as Category | undefined;
 }
 
 /* export function getDisplayNameFromSlug(slug: string): string {
