@@ -1,5 +1,9 @@
 # PrintForge
 
+🌐 **Live Demo:** https://printforge-phi.vercel.app
+
+📖 **Case Study:** https://guillaume-legros.vercel.app/en/projects/printforge
+
 A responsive 3D printing platform built with **Next.js, TypeScript and Tailwind CSS** as a hands-on project to explore the Next.js App Router, dynamic routing and reusable component architecture.
 
 The project is completed within its current scope, while leaving room for future improvements and additional features.
@@ -219,10 +223,13 @@ These features are intentionally outside the current project scope but represent
 
 ## Related Project
 
-A detailed case study of PrintForge is available on my personal portfolio:
+A detailed case study of PrintForge, including the project objectives, architecture, challenges and key learnings, is available on my personal portfolio:
 
-**Portfolio:**  
+**Case Study:**  
 https://guillaume-legros.vercel.app/en/projects/printforge
+
+**Live Demo:**  
+https://printforge-phi.vercel.app
 
 ---
 
