@@ -42,6 +42,8 @@ export async function getModels({
     sql += " ORDER BY likes DESC";
   } else if (sort === "recent") {
     sql += " ORDER BY dateAdded DESC";
+  } else {
+    sql += " ORDER BY id ASC";
   }
 
   const offset = (page - 1) * modelsPerPage;

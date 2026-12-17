@@ -12,6 +12,9 @@ export default function ModelsLayout({ children }: ModelsLayoutProps) {
 
       <main className="flex-1 p-4 md:ml-64">
         {children}
+        <footer className="mx-auto mt-8 max-w-6xl px-4 pb-4 text-sm text-gray-600">
+          <a href="/img/models/credits.html" className="underline underline-offset-2">Image credits</a>
+        </footer>
       </main>
     </div>
   )

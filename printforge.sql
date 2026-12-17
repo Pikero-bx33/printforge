@@ -9,7 +9,7 @@ CREATE TABLE models (
       category TEXT NOT NULL,  
       dateAdded TEXT NOT NULL  
     );
-INSERT INTO models VALUES(1,'Articulated Dragon','A detailed dragon model with movable joints and wings',1847,'/img/models/1.jpg','toys-games','2023-03-15T14:30:00Z');
+INSERT INTO models VALUES(1,'Articulated Dragon','A detailed dragon model with movable joints and wings',1847,'/placeholder.jpg','toys-games','2023-03-15T14:30:00Z');
 INSERT INTO models VALUES(2,'Succulent Planter','Geometric planter perfect for small succulents',456,'/img/models/2.jpg','household','2023-06-22T09:15:00Z');
 INSERT INTO models VALUES(3,'Cosplay Helmet','Sci-fi inspired helmet for costume making',1253,'/img/models/3.jpg','props-cosplay','2023-09-05T16:45:00Z');
 INSERT INTO models VALUES(4,'Educational Solar System','Scale model of the solar system for classroom use',892,'/img/models/4.jpg','education','2023-11-30T11:20:00Z');

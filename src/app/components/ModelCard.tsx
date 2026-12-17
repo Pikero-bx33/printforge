@@ -1,9 +1,8 @@
 import Link from "next/link"
-import Image from "next/image"
+import ModelImage from "@/app/components/ModelImage"
 import { FaRegHeart } from "react-icons/fa6"
 import Pill from "@/app/components/Pill"
 import type { ModelCardProps } from "@/app/types/models"
-import placeholderImg from "@/../public/placeholder.jpg"
 
 export default function ModelCard({ model }: ModelCardProps) {
   return (
@@ -14,12 +13,7 @@ export default function ModelCard({ model }: ModelCardProps) {
     >
       <div className="overflow-hidden transition-shadow bg-white rounded-lg shadow-md hover:shadow-lg" role="article">
         <div className="relative aspect-square">
-          <Image
-            src={placeholderImg}
-            alt={model.name}
-            fill
-            className="object-cover"
-          />
+          <ModelImage model={model} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw" />
         </div>
         <div className="p-4">
           <div className="flex justify-between mb-2 min-h-14">
