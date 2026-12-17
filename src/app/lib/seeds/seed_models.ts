@@ -1,7 +1,7 @@
-import { db } from "@/app/lib/db";
+import type { Client } from "@libsql/client";
 import models from "@/app/lib/data/models.json";
 
-export async function seedModels() {
+export async function seedModels(db: Client) {
   for (const model of models) {
     await db.execute({
       sql: `

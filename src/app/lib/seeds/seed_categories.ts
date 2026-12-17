@@ -1,7 +1,7 @@
-import { db } from "@/app/lib/db";
+import type { Client } from "@libsql/client";
 import categories from "@/app/lib/data/categories.json";
 
-export async function seedCategories() {
+export async function seedCategories(db: Client) {
   for (const category of categories) {
     await db.execute({
       sql: `

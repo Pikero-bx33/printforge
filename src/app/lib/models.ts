@@ -1,4 +1,4 @@
-import { db } from "@/app/lib/db";
+import { getDatabase } from "@/app/lib/db";
 import type {
   Model,
   GetModelsParams,
@@ -51,6 +51,7 @@ export async function getModels({
   sql += " LIMIT ? OFFSET ?";
   args.push(modelsPerPage, offset);
 
+  const db = await getDatabase();
   const result = await db.execute({
     sql,
     args,
@@ -95,6 +96,7 @@ export async function getModelCount({
     sql += ` WHERE ${conditions.join(" AND ")}`;
   }
 
+  const db = await getDatabase();
   const result = await db.execute({
     sql,
     args,
@@ -110,6 +112,7 @@ export async function getModelCount({
 export async function getModelById(
   id: string | number
 ): Promise<Model | undefined> {
+  const db = await getDatabase();
   const result = await db.execute({
     sql: "SELECT * FROM models WHERE id = ?",
     args: [id],
